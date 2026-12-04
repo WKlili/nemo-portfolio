@@ -1,16 +1,14 @@
 <div align="center">
 
-# `~/nemo.sh`
+# `nemo.sh`
 
-**A little corner of the internet, disguised as a shell.**
+A personal website, expressed as a Unix-style home directory.
 
-一个藏在终端里的个人网站。
-
-[**Enter the terminal ↗**](https://wklili.github.io/nemo-portfolio/) · [English](https://wklili.github.io/nemo-portfolio/en/)
+[**中文 ↗**](https://wklili.github.io/nemo-portfolio/) &nbsp;·&nbsp; [**English ↗**](https://wklili.github.io/nemo-portfolio/en/)
 
 </div>
 
-```text
+```console
 guest@nemo:~ $ ls
 about.txt    posts/    misc/
 
@@ -19,46 +17,27 @@ Chen Huang
 Senior Software Engineer · Senior Frontend · Full-stack AI Applications
 Nanjing, China
 
-guest@nemo:~ $ _
+guest@nemo:~ $
 ```
 
-No menus to get lost in. No loading screens. Just a few files and a prompt.
+## Interface
 
-### `$ help`
+The terminal isn't just a visual theme. It's the navigation model.
 
-Click a filename, or try the shell yourself:
+Explore the filesystem with `ls`, `cd` and `cat`, search with `grep`, or combine commands with pipes. File links work alongside keyboard navigation, Tab completion and command history.
 
-| Command | What happens |
-| :--- | :--- |
-| `cat about.txt` | Meet the human behind the terminal. |
-| `cd posts` | Wander into technical notes. |
-| `cd misc` | See what else is lying around. |
-| `grep -i ai ~/about.txt` | Find something specific. |
-| `theme dark` | Go nocturnal. |
-| `help` | When curiosity runs out of commands. |
+## Architecture
 
-Tab completion and command history included. The filesystem is virtual, so
-there's nothing real to accidentally delete.
+- **Static-first** — pre-rendered HTML, semantic content and bilingual URLs.
+- **Minimal runtime** — native JavaScript, one minified bundle, no frontend framework.
+- **Virtual shell** — a read-only filesystem running entirely in the browser.
+- **Markdown publishing** — build-time rendering, stable article URLs and automatic GitHub Pages deployment.
 
-### `$ git push`
-
-The writing lives right here in the repository:
+## Writing
 
 ```text
-posts/  ── technical writing
-misc/   ── notes, experiments, and everything else
+posts/    Technical articles and engineering notes
+misc/     Experiments and observations
 ```
 
-Add a Markdown file, commit it to `main`, and GitHub Actions takes it from
-plain text to published page. No hand-editing HTML required.
-
-### `$ npm start`
-
-```sh
-npm ci
-npm start
-```
-
-Open [localhost:8765](http://127.0.0.1:8765/). That's it.
-
-<sub>Built with HTML, CSS, a tiny virtual shell, and a fondness for terminals. · [Deployment](DEPLOY.md) · [SEO notes](SEO.md)</sub>
+Every Markdown file is a source document. Changes to either directory are automatically rendered, indexed in the sitemap, and published through GitHub Actions.
