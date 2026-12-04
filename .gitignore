@@ -1,0 +1,20 @@
+# Dependencies and generated website outputs
+/node_modules/
+/dist/
+/.preview/
+
+# Legacy generated files (the source template is index.template.html)
+/index.html
+/en/
+/robots.txt
+/sitemap.xml
+
+# Local configuration, credentials and editor/system files
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+__pycache__/
+*.pyc

@@ -1,0 +1,16 @@
+{
+  "name": "nemo-terminal-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node build.mjs && python3 serve.py --port 8765",
+    "test": "node --test",
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "html-minifier-terser": "^7.2.0",
+    "markdown-it": "^15.0.3",
+    "yaml": "^2.9.1"
+  }
+}
