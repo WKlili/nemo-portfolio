@@ -209,12 +209,12 @@ function output(block, result) {
     const contactLines = result.text.split('\n');
     contactLines.forEach((line, index) => {
       if (index > 0) pre.append(document.createTextNode('\n'));
-      const contact = [profile.github, profile.email].find(value => value && line.endsWith(value));
+      const contact = [profile.github, profile.x, profile.email].find(value => value && line.endsWith(value));
       if (!contact) { pre.append(document.createTextNode(line)); return; }
       pre.append(document.createTextNode(line.slice(0, -contact.length)));
       const a = element('a', 'contact-link', contact);
-      a.href = contact === profile.email ? 'mailto:' + profile.email : profile.github;
-      if (contact === profile.github) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      a.href = contact === profile.email ? 'mailto:' + profile.email : contact;
+      if (contact !== profile.email) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
       pre.append(a);
     });
   } else pre.textContent = result.text;

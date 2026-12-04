@@ -13,6 +13,7 @@ test('the complete résumé is semantic HTML with a single identity heading in e
     assert.match(html, /<h4\b/);
     assert.match(html, /<ul class="resume-points"><li>/);
     assert.ok(html.includes(profile.github));
+    assert.ok(html.includes('href="' + profile.x + '" target="_blank" rel="noopener noreferrer"'));
     assert.ok(html.includes('mailto:' + profile.email));
     assert.ok(html.includes('TypeScript'));
     assert.ok(html.includes('ChainIDE'));

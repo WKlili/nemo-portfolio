@@ -50,7 +50,7 @@ export function makeStructuredData(language = 'zh', siteUrl = '') {
     alternateName: [profile.publicName, profile.username],
     jobTitle: copy.jobTitle,
     description: copy.description,
-    sameAs: [profile.github],
+    sameAs: [profile.github, profile.x],
     knowsAbout: [...skills],
     homeLocation: { '@type': 'Place', name: copy.locality + ', ' + copy.country },
     alumniOf: { '@type': 'EducationalOrganization', name: copy.almaMater },

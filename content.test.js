@@ -46,6 +46,7 @@ test('about.txt contains the full résumé and download respects the selected la
     assert.match(about,/^Name +: chen\.h$/m);
     assert.ok(about.includes(profile.email));
     assert.ok(about.includes(profile.github));
+    assert.ok(about.includes(profile.x));
     assert.equal(shell.run('download').text, about);
     assert.equal(shell.run('hostname').text, profile.username);
     assert.equal(shell.run('pwd').text, '/home/elio');
@@ -58,6 +59,7 @@ test('all profile display names use the public identity and preserve contact inf
   assert.equal(profile.publicName, 'chen.h');
   assert.equal(profile.username, 'elio');
   assert.equal(profile.github, 'https://github.com/WKlili');
+  assert.equal(profile.x, 'https://x.com/MoganAcid');
   assert.equal(profile.email, 'nemohuangchen@gmail.com');
   assert.equal(RESUME_FILENAME, 'chen.h-resume.txt');
   assert.equal(messages.zh.downloaded, '已生成 ' + RESUME_FILENAME);

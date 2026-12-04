@@ -40,6 +40,7 @@ test('separate locale pages contain a single fully rendered résumé and no inde
     assert.doesNotMatch(html,/\{\{[A-Z_]+\}\}/);
     assert.match(html,/© <span id="year">2026<\/span> chen\.h/);
     assert.equal(getJsonLd(html)['@type'],'ProfilePage');
+    assert.ok(html.includes('href="https://x.com/MoganAcid" target="_blank" rel="noopener noreferrer"'));
   }
   assert.match(renderRobots(),/Disallow: \//);
 });
@@ -57,7 +58,7 @@ test('production metadata is localized, canonical, reciprocal and grounded in r�
     const schema = getJsonLd(html);
     assert.deepEqual(schema,makeStructuredData(language,fixture));
     assert.equal(schema.mainEntity['@id'],fixture+'#person');
-    assert.deepEqual(schema.mainEntity.sameAs,['https://github.com/WKlili']);
+    assert.deepEqual(schema.mainEntity.sameAs,['https://github.com/WKlili','https://x.com/MoganAcid']);
     assert.deepEqual(schema.mainEntity.alternateName,['chen.h','elio']);
     assert.equal(schema.mainEntity.name,'chen.h');
     assert.equal(siteCopy[language].personName,'chen.h');
@@ -111,6 +112,7 @@ test('build produces compressed, crawlable Markdown articles and only one browse
     assert.match(postHtml,/<h2>Section<\/h2>/);
     assert.equal(getJsonLd(postHtml)['@type'],'BlogPosting');
     assert.equal(getJsonLd(postHtml).author.name,'chen.h');
+    assert.deepEqual(getJsonLd(postHtml).author.sameAs,['https://github.com/WKlili','https://x.com/MoganAcid']);
     assert.match(postHtml,/<p class="article-meta"><span>chen\.h<\/span>/);
     assert.ok(postHtml.includes('href="'+fixture+'en/posts/engineering/"'));
     const directory=readFileSync(join(output,'posts/index.html'),'utf8');

@@ -5,10 +5,10 @@ const escape = value => String(value).replace(/[&<>"']/g, c => ({
 }[c]));
 
 function linkedLine(line, profile) {
-  const contact = [profile.github, profile.email].find(value => value && line.endsWith(value));
+  const contact = [profile.github, profile.x, profile.email].find(value => value && line.endsWith(value));
   if (!contact) return escape(line);
   const href = contact === profile.email ? 'mailto:' + contact : contact;
-  const external = contact === profile.github ? ' target="_blank" rel="noopener noreferrer"' : '';
+  const external = contact !== profile.email ? ' target="_blank" rel="noopener noreferrer"' : '';
   return escape(line.slice(0, -contact.length)) + '<a class="contact-link" href="' +
     escape(href) + '"' + external + '>' + escape(contact) + '</a>';
 }

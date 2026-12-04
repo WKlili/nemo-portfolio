@@ -138,7 +138,7 @@ function pageStructuredData(page,siteUrl,index) {
     return {'@context':'https://schema.org','@type':page.section==='posts'?'BlogPosting':'Article',
       ...(url?{'@id':url+'#article',url,mainEntityOfPage:url}:{}),
       headline:doc.title,description:doc.description,inLanguage:copy.lang,
-      author:{'@type':'Person',name:siteCopy[page.language].personName,sameAs:[profile.github],...(siteUrl?{'@id':siteUrl+'#person',url:siteUrl}:{})},
+      author:{'@type':'Person',name:siteCopy[page.language].personName,sameAs:[profile.github,profile.x],...(siteUrl?{'@id':siteUrl+'#person',url:siteUrl}:{})},
       ...(doc.date?{datePublished:doc.date}:{}),...(doc.tags?.length?{keywords:doc.tags.join(', ')}:{})};
   }
   return {'@context':'https://schema.org','@type':'CollectionPage',

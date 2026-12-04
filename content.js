@@ -10,6 +10,7 @@ export const profile = Object.freeze({
   title: '高级软件工程师 / 高级前端 · AI 应用全栈',
   location: '南京',
   github: 'https://github.com/WKlili',
+  x: 'https://x.com/MoganAcid',
   email: 'nemohuangchen@gmail.com',
 });
 
@@ -111,6 +112,7 @@ const contact = `# 联系方式 / Contact
 Name     : ${profile.publicName}
 Location : 南京
 GitHub   : ${profile.github}
+X        : ${profile.x}
 Email    : ${profile.email}`;
 
 const fullAbout = [
@@ -227,6 +229,7 @@ const contactEn = `# Contact
 Name     : ${profile.publicName}
 Location : Nanjing, China
 GitHub   : ${profile.github}
+X        : ${profile.x}
 Email    : ${profile.email}`;
 
 const fullAboutEn = [
