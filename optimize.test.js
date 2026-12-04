@@ -49,7 +49,7 @@ test('browser assets become one deterministic, content-hashed ESM payload', asyn
 test('HTML minification preserves code, inline strings, structured data, and accessible semantic markup', async () => {
   const codeBlock = '  one\n    two &lt; three\n';
   const inlineScript = 'const greeting = "Hello  there";\nconsole.log(greeting);';
-  const structuredData = '{\n  "@type": "Person",\n  "name": "Chen  Huang"\n}';
+  const structuredData = '{\n  "@type": "Person",\n  "name": "Taylor  Example"\n}';
   const input = `<!doctype html>
 <html lang="zh-CN" data-site-url="">
   <head>
@@ -60,7 +60,7 @@ test('HTML minification preserves code, inline strings, structured data, and acc
   <body>
     <main aria-label="简历">
       <article>
-        <h1>Chen Huang</h1>
+        <h1>Taylor Example</h1>
         <p>Some <strong>important words</strong> and more.</p>
         <pre><code>${codeBlock}</code></pre>
         <p class="resume-contact">Email    : chen@example.net</p>
@@ -75,7 +75,7 @@ test('HTML minification preserves code, inline strings, structured data, and acc
   assert.ok(output.includes('<pre><code>' + codeBlock + '</code></pre>'));
   assert.ok(output.includes('<script>' + inlineScript + '</script>'));
   assert.ok(output.includes('<script type="application/ld+json">' + structuredData + '</script>'));
-  assert.ok(output.includes('<h1>Chen Huang</h1>'));
+  assert.ok(output.includes('<h1>Taylor Example</h1>'));
   assert.ok(output.includes('<p>Some <strong>important words</strong> and more.</p>'));
   assert.ok(output.includes('<p class="resume-contact">Email    : chen@example.net</p>'));
   assert.ok(output.includes('<span class="command-text">cat  about.txt</span>'));

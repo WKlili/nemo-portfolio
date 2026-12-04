@@ -1,16 +1,19 @@
 // Content extracted from the supplied 2026 senior software engineer resume (PDF, 2026-12-03).
 // Intentionally exclude the personal telephone number from this public-facing profile.
+import { HOME, PUBLIC_NAME, SHELL_HOST } from './identity.js';
+
 export const profile = Object.freeze({
-  name: '黄晨',
-  englishName: 'Chen Huang',
-  username: 'nemo',
+  name: PUBLIC_NAME,
+  englishName: PUBLIC_NAME,
+  publicName: PUBLIC_NAME,
+  username: SHELL_HOST,
   title: '高级软件工程师 / 高级前端 · AI 应用全栈',
   location: '南京',
   github: 'https://github.com/WKlili',
   email: 'nemohuangchen@gmail.com',
 });
 
-const about = `黄晨 / Chen Huang
+const about = `${PUBLIC_NAME}
 高级软件工程师 · 高级前端 · AI 应用全栈
 南京，中国
 
@@ -105,7 +108,7 @@ const education = `# 教育与其他 / Background
 
 const contact = `# 联系方式 / Contact
 
-Name     : 黄晨 / Chen Huang
+Name     : ${profile.publicName}
 Location : 南京
 GitHub   : ${profile.github}
 Email    : ${profile.email}`;
@@ -126,7 +129,7 @@ const fullAbout = [
 ].join('\n\n');
 
 // English translations follow the same read-only filesystem and résumé facts.
-const aboutEn = `Chen Huang
+const aboutEn = `${PUBLIC_NAME}
 Senior Software Engineer · Senior Frontend · Full-stack AI Applications
 Nanjing, China
 
@@ -221,7 +224,7 @@ Bachelor's Degree in Optoelectronic Information Science and Engineering
 
 const contactEn = `# Contact
 
-Name     : ${profile.englishName}
+Name     : ${profile.publicName}
 Location : Nanjing, China
 GitHub   : ${profile.github}
 Email    : ${profile.email}`;
@@ -250,10 +253,10 @@ function makeTree(aboutContent, postsDescription, miscDescription) {
   return {
     '/': dir(),
     '/home': dir(),
-    '/home/nemo': dir(),
-    '/home/nemo/about.txt': file(aboutContent, 0),
-    '/home/nemo/posts': dir(postsDescription, 1),
-    '/home/nemo/misc': dir(miscDescription, 2),
+    [HOME]: dir(),
+    [HOME + '/about.txt']: file(aboutContent, 0),
+    [HOME + '/posts']: dir(postsDescription, 1),
+    [HOME + '/misc']: dir(miscDescription, 2),
   };
 }
 

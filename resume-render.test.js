@@ -5,7 +5,7 @@ import { tree, englishTree, profile } from './content.js';
 
 test('the complete résumé is semantic HTML with a single identity heading in each language', () => {
   for (const files of [tree, englishTree]) {
-    const html = renderAboutHTML(files['/home/nemo/about.txt'].content, profile);
+    const html = renderAboutHTML(files['/home/elio/about.txt'].content, profile);
     assert.match(html, /^<article class="resume-article output-text">/);
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
     assert.equal((html.match(/<h2\b/g) || []).length, 4);

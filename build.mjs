@@ -126,8 +126,8 @@ function pageCopy(page) {
   if(page.kind==='article') return {...copy,title:page.doc.title+' | '+(lang==='en'?profile.englishName:profile.name),description:page.doc.description};
   const label=page.section==='posts'?(lang==='en'?'Technical posts':'技术文章'):(lang==='en'?'Notes and experiments':'随手记录与实验');
   return {...copy,title:label+' | '+(lang==='en'?profile.englishName:profile.name),description:lang==='en'
-    ? label+' by Chen Huang, covering software engineering, developer tools and AI applications.'
-    : '黄晨的'+label+'，记录软件工程、开发者工具与 AI 应用中的真实思考和实践。'};
+    ? label+' by '+profile.publicName+', covering software engineering, developer tools and AI applications.'
+    : profile.publicName+' 的'+label+'，记录软件工程、开发者工具与 AI 应用中的真实思考和实践。'};
 }
 function pageStructuredData(page,siteUrl,index) {
   if(page.kind==='home') return makeStructuredData(page.language,siteUrl);
@@ -155,7 +155,7 @@ function metadata(page,siteUrl,index) {
     '<title>'+escape(copy.title)+'</title>',meta('description',copy.description),
     meta('robots',indexable?'index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1':siteUrl?'noindex,follow':'noindex,nofollow'),
     meta('og:type',page.kind==='article'?'article':page.kind==='home'?'profile':'website',true),
-    meta('og:site_name','nemo · Chen Huang',true),meta('og:title',copy.title,true),meta('og:description',copy.description,true),
+    meta('og:site_name',profile.username+' · '+profile.englishName,true),meta('og:title',copy.title,true),meta('og:description',copy.description,true),
     meta('og:locale',copy.ogLocale,true),meta('og:locale:alternate',other.ogLocale,true),
     meta('twitter:card','summary'),meta('twitter:title',copy.title),meta('twitter:description',copy.description)
   ];
@@ -205,6 +205,8 @@ export function renderPage({language='zh',siteUrl='',kind='home',section='',doc=
     .replaceAll('{{INITIAL_COMMANDS}}',()=>escape(JSON.stringify(initial.commands)))
     .replaceAll('{{INITIAL_CWD}}',escape(initial.cwd))
     .replaceAll('{{HOME_HREF}}',escape(base+routeForHome(language)))
+    .replaceAll('{{SHELL_HOST}}',escape(profile.username))
+    .replaceAll('{{PUBLIC_NAME}}',escape(profile.publicName))
     .replaceAll('{{SCRIPT_PATH}}',escape(base+(assets?.scriptPath??'app.js')))
     .replace('<!-- SEO_METADATA -->',()=>metadata(page,siteUrl,index))
     .replace('<!-- EARLY_PREFERENCES -->',early)

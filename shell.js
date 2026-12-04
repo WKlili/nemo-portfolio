@@ -1,6 +1,6 @@
 // A read-only, entirely in-browser shell for the portfolio's virtual file tree.
 // It never executes a process, JavaScript code, or a network request.
-const HOME = '/home/nemo';
+import { HOME, SHELL_HOST } from './identity.js';
 const MAX_INPUT = 4096;
 const MAX_LINES = 20000;
 
@@ -270,7 +270,7 @@ export class Shell {
     const format = item => {
       const displaySize = flags.has('h') && item.size >= 1024 ? (item.size / 1024).toFixed(1) + 'K' : String(item.size);
       return long
-        ? item.mode + '  nemo  ' + displaySize.padStart(6) + '  ' + item.name + (item.type === 'dir' ? '/' : '')
+        ? item.mode + '  ' + SHELL_HOST + '  ' + displaySize.padStart(6) + '  ' + item.name + (item.type === 'dir' ? '/' : '')
         : item.name + (item.type === 'dir' ? '/' : '');
     };
     const text = groups.map(group => (groups.length > 1 ? formatPath(group.path) + ':\n' : '') + (long ? 'total ' + group.entries.length + '\n' : '') + group.entries.map(format).join(long ? '\n' : '  ')).join('\n\n');
@@ -453,9 +453,9 @@ export class Shell {
         return output(args.join(' '));
       }
       case 'whoami': return output('guest');
-      case 'hostname': return output('nemo');
+      case 'hostname': return output(SHELL_HOST);
       case 'date': return output(new Date().toString());
-      case 'uname': return output(args.includes('-a') ? 'WebLinux nemo 1.0 browser virtual-shell read-only (not a real OS)' : 'WebLinux');
+      case 'uname': return output(args.includes('-a') ? 'WebLinux ' + SHELL_HOST + ' 1.0 browser virtual-shell read-only (not a real OS)' : 'WebLinux');
       case 'history': return output(this.history.map((line, i) => String(i + 1).padStart(4) + '  ' + line).join('\n'));
       case 'resume': return this.execute(['cat', HOME + '/about.txt'], stdin);
       case 'download': {

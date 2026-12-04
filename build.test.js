@@ -21,20 +21,24 @@ test('separate locale pages contain a single fully rendered résumé and no inde
     assert.equal((html.match(/class="resume-article output-text"/g) || []).length,1);
     assert.equal((html.match(/<h1\b/g) || []).length,1);
     if (language === 'zh') {
-      assert.match(html,/<h1 class="resume-name">黄晨 \/ Chen Huang<\/h1>/);
+      assert.match(html,/<h1 class="resume-name">chen\.h<\/h1>/);
       assert.match(html,/href="\.\/en\/" aria-label="English"/);
       assert.match(html,/href="\.\/posts\/"/);
       assert.doesNotMatch(html,/<h2>Professional Experience<\/h2>/);
     } else {
-      assert.match(html,/<h1 class="resume-name">Chen Huang<\/h1>/);
+      assert.match(html,/<h1 class="resume-name">chen\.h<\/h1>/);
       assert.match(html,/href="\.\.\/" aria-label="简体中文"/);
       assert.match(html,/placeholder="Enter a command…"/);
       assert.doesNotMatch(html,/<h2>工作经历 \/ Professional Experience<\/h2>/);
     }
-    assert.deepEqual([...html.matchAll(/data-open-path="([^"]+)"/g)].map(match => match[1]),["/home/nemo/about.txt","/home/nemo/posts","/home/nemo/misc"]);
+    assert.deepEqual([...html.matchAll(/data-open-path="([^"]+)"/g)].map(match => match[1]),["/home/elio/about.txt","/home/elio/posts","/home/elio/misc"]);
     assert.equal((html.match(/class="command-block"/g) || []).length,2);
+    assert.match(html,/<span class="brand-mark" aria-hidden="true">~\/<\/span> elio\.sh<\/a>/);
+    assert.deepEqual([...html.matchAll(/class="prompt-host">([^<]+)<\/span>/g)].map(match => match[1]),['elio','elio','elio']);
+    assert.doesNotMatch(html,/\/home\/nemo|guest@nemo|nemo\.sh/);
     assert.ok(html.indexOf('localStorage.getItem("chen-sh-theme")') < html.indexOf('<style>'));
     assert.doesNotMatch(html,/\{\{[A-Z_]+\}\}/);
+    assert.match(html,/© <span id="year">2026<\/span> chen\.h/);
     assert.equal(getJsonLd(html)['@type'],'ProfilePage');
   }
   assert.match(renderRobots(),/Disallow: \//);
@@ -54,6 +58,11 @@ test('production metadata is localized, canonical, reciprocal and grounded in r�
     assert.deepEqual(schema,makeStructuredData(language,fixture));
     assert.equal(schema.mainEntity['@id'],fixture+'#person');
     assert.deepEqual(schema.mainEntity.sameAs,['https://github.com/WKlili']);
+    assert.deepEqual(schema.mainEntity.alternateName,['chen.h','elio']);
+    assert.equal(schema.mainEntity.name,'chen.h');
+    assert.equal(siteCopy[language].personName,'chen.h');
+    assert.ok(schema.description.startsWith('chen.h'));
+    assert.match(html,/<meta property="og:site_name" content="elio · chen\.h">/);
     assert.doesNotMatch(JSON.stringify(schema),/telephone|\b1[3-9]\d{9}\b/);
   }
 });
@@ -94,15 +103,19 @@ test('build produces compressed, crawlable Markdown articles and only one browse
     const manifest=JSON.parse(readFileSync(join(output,'data/index.json'),'utf8'));
     assert.deepEqual(manifest,JSON.parse(JSON.stringify(documentIndex(docs))));
     assert.ok(manifest.every(x=>!Object.hasOwn(x,'markdown')&&!Object.hasOwn(x,'html')));
+    assert.ok(manifest.every(x=>x.virtualPath.startsWith('/home/elio/')));
     const post=docs.find(x=>x.section==='posts');
     const postHtml=readFileSync(join(output,documentRoute(post),'index.html'),'utf8');
     assert.match(postHtml,/<h1>Engineering note<\/h1>/);
     assert.match(postHtml,/Unique markdown body 123\./);
     assert.match(postHtml,/<h2>Section<\/h2>/);
     assert.equal(getJsonLd(postHtml)['@type'],'BlogPosting');
+    assert.equal(getJsonLd(postHtml).author.name,'chen.h');
+    assert.match(postHtml,/<p class="article-meta"><span>chen\.h<\/span>/);
     assert.ok(postHtml.includes('href="'+fixture+'en/posts/engineering/"'));
     const directory=readFileSync(join(output,'posts/index.html'),'utf8');
     assert.ok(directory.includes('en/posts/engineering/'));
+    assert.match(getJsonLd(directory).description,/^chen\.h 的/);
     assert.match(readFileSync(join(output,'sitemap.xml'),'utf8'),/en\/posts\/engineering\//);
     assert.equal(JSON.parse(readFileSync(join(output,manifest.find(x=>x.id===post.id).rawPath),'utf8')).markdown,post.markdown);
     // A removed Markdown file disappears from the next generated output.

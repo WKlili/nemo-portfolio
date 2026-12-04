@@ -1,6 +1,7 @@
 // Shared, lightweight document metadata. Markdown bodies are never bundled in
 // the homepage JavaScript; only a file explicitly being read is fetched.
-export const HOME = '/home/nemo';
+import { HOME } from './identity.js';
+export { HOME } from './identity.js';
 export const routeForHome = language => language === 'en' ? 'en/' : '';
 export const routeForDirectory = (section, language) => routeForHome(language) + section + '/';
 

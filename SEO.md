@@ -1,4 +1,4 @@
-# nemo.sh · SEO / GEO launch and validation
+# elio.sh · SEO / GEO launch and validation
 
 This portfolio contains one public résumé per language and optional original Markdown articles. Search engines and AI search services receive the same verifiable content that a human sees. Empty `posts/` and `misc/` pages are marked noindex and excluded from the sitemap; populated collections and articles become crawlable automatically.
 
@@ -25,7 +25,7 @@ This portfolio contains one public résumé per language and optional original M
 
 Set `SITE_URL` to the exact final public HTTPS address, including any intended
 subdirectory. Do not use the preview address. Do not assume that the visual brand
-`nemo.sh` is an owned domain.
+`elio.sh` is an owned domain.
 
 ```sh
 # Set SITE_URL to the actual public address first.
@@ -59,8 +59,8 @@ recognized at the domain root.
    factual, verifiable details, not invented metrics or keyword stuffing.
 6. Monitor impressions, indexing, crawl issues and AI citation visibility in the
    available webmaster tools. Use name-based and factual queries such as
-   "黄晨 ChainIDE", "Chen Huang developer tools", "黄晨 AI 专利交底书审阅" and
-   "Chen Huang Alibaba merchant workbench"; these are examples for monitoring,
+   "chen.h ChainIDE", "chen.h developer tools", "chen.h AI 专利交底书审阅" and
+   "chen.h Alibaba merchant workbench"; these are examples for monitoring,
    not promises of ranking.
 
 Public search discovery is an external process: technical readiness does

@@ -37,8 +37,8 @@ class Element {
 }
 
 const docs = [
-  {id:'post',section:'posts',virtualPath:'/home/nemo/posts/post.md',title:'Post',language:'zh',route:'posts/post/',rawPath:'data/docs/post.json',byteLength:25},
-  {id:'note',section:'misc',virtualPath:'/home/nemo/misc/note.md',title:'Note',language:'en',route:'en/misc/note/',rawPath:'data/docs/note.json',byteLength:10},
+  {id:'post',section:'posts',virtualPath:'/home/elio/posts/post.md',title:'Post',language:'zh',route:'posts/post/',rawPath:'data/docs/post.json',byteLength:25},
+  {id:'note',section:'misc',virtualPath:'/home/elio/misc/note.md',title:'Note',language:'en',route:'en/misc/note/',rawPath:'data/docs/note.json',byteLength:10},
 ];
 const bodies = {post:'# Post\nneedle in posts',note:'# Note\nneedle in misc'};
 
@@ -102,6 +102,7 @@ test('home startup does not fetch posts; metadata and bodies load only on reques
     f.submit('ls posts');
     await until(()=>f.transcript.textContent.includes('post.md'));
     assert.deepEqual(f.requests,['data/index.json']);
+    assert.match(f.transcript.textContent,/guest@elio:/);
     const fileLink = f.transcript.children.at(-1).children.at(-1).children[0];
     assert.equal(fileLink.href,'https://example.net/portfolio/posts/post/');
     assert.equal(fileLink.tagName,'A');
@@ -129,7 +130,7 @@ test('article hydration keeps static HTML and SEO, queues input, and does not re
     assert.deepEqual(f.requests,['data/index.json']);
     assert.deepEqual(f.transcript.children,initial);
     f.release();
-    await until(()=>f.transcript.children.length === 4 && f.transcript.children[3].textContent.includes('/home/nemo/posts'));
+    await until(()=>f.transcript.children.length === 4 && f.transcript.children[3].textContent.includes('/home/elio/posts'));
     assert.deepEqual(f.transcript.children.slice(0,3),initial);
     assert.deepEqual(f.requests,['data/index.json']);
     assert.equal(f.ids.get('cwd').textContent,'~/posts');

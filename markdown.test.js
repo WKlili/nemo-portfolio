@@ -28,7 +28,7 @@ test('reads source Markdown recursively, metadata, locales and deterministic rou
   const [post, misc] = documents;
   assert.deepEqual({ section: post.section, relativePath: post.relativePath, title: post.title, description: post.description, language: post.language, date: post.date, tags: post.tags },
     { section: 'posts', relativePath: '系统设计/Agent 架构.md', title: 'Agent 架构', description: 'Agent 工具设计与系统集成。', language: 'zh', date: '2026-12-03', tags: ['AI','Architecture'] });
-  assert.equal(post.virtualPath, '/home/nemo/posts/系统设计/Agent 架构.md');
+  assert.equal(post.virtualPath, '/home/elio/posts/系统设计/Agent 架构.md');
   assert.equal(documentRoute(post), 'posts/' + encodeURIComponent('系统设计') + '/agent-' + encodeURIComponent('架构') + '/');
   assert.equal(post.markdown, '# Agent 架构\n\n正文。\n\n## 设计\n\n- 项目一\n');
   assert.doesNotMatch(post.html, /<h1>/);

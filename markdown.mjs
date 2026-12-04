@@ -4,6 +4,7 @@ import { existsSync, lstatSync, readdirSync, readFileSync } from 'node:fs';
 import { join, posix, resolve } from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { parseDocument } from 'yaml';
+import { HOME } from './identity.js';
 
 const sections = ['posts', 'misc'];
 const parser = new MarkdownIt({ html: false, linkify: false, typographer: false });
@@ -273,7 +274,7 @@ export function loadDocuments(rootDir) {
         id: digest(file).slice(0, 20),
         section,
         relativePath,
-        virtualPath: '/home/nemo/' + file,
+        virtualPath: HOME + '/' + file,
         slugPath: slugFor(relativePath),
         language: localeFor(attributes, title, markdown, file),
         title,

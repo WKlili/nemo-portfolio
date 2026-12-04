@@ -4,6 +4,7 @@ import { messages } from './i18n.js';
 import { renderAboutHTML } from './resume-render.js';
 import { siteCopy, makeStructuredData, pageUrl } from './site.config.mjs';
 import { HOME, mergeDocumentIndex, routeForHome, routeForDirectory } from './public-content.js';
+import { RESUME_FILENAME } from './identity.js';
 
 // Each language has a stable, crawlable URL. Do not override it using cookies or browser preferences.
 const root = document.documentElement;
@@ -32,6 +33,7 @@ function treeForLanguage(lang = language) {
 }
 let shell = new Shell(treeForLanguage(), {language});
 const records = [];
+// The storage key remains stable across cosmetic rebrands so existing history survives.
 const historyKey = 'nemo-shell-history:' + siteBase.pathname;
 try {
   const saved = JSON.parse(sessionStorage.getItem(historyKey) || '[]');
@@ -125,7 +127,7 @@ function element(tag, className, text) {
 function prompt(path) {
   const node = element('span', 'prompt');
   for (const [cls, txt] of [
-    ['prompt-user', 'guest'], ['prompt-at', '@'], ['prompt-host', profile.username || 'nemo'],
+    ['prompt-user', 'guest'], ['prompt-at', '@'], ['prompt-host', profile.username],
     ['prompt-punctuation', ':'], ['prompt-path', shell.displayPath(path)], ['prompt-punctuation', ' $']
   ]) node.append(element('span', cls, txt));
   return node;
@@ -239,7 +241,7 @@ function download(result) {
   const url = URL.createObjectURL(new Blob([result.text ?? ''], {type:'text/plain;charset=utf-8'}));
   const a = element('a', '');
   a.href = url;
-  a.download = 'Chen-Huang-resume.txt';
+  a.download = RESUME_FILENAME;
   document.body.append(a);
   a.click();
   a.remove();

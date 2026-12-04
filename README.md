@@ -1,6 +1,6 @@
 <div align="center">
 
-# `nemo.sh`
+# `elio.sh`
 
 A personal website, expressed as a Unix-style home directory.
 
@@ -9,15 +9,15 @@ A personal website, expressed as a Unix-style home directory.
 </div>
 
 ```console
-guest@nemo:~ $ ls
+guest@elio:~ $ ls
 about.txt    posts/    misc/
 
-guest@nemo:~ $ cat about.txt | head -3
-Chen Huang
+guest@elio:~ $ cat about.txt | head -3
+chen.h
 Senior Software Engineer · Senior Frontend · Full-stack AI Applications
 Nanjing, China
 
-guest@nemo:~ $
+guest@elio:~ $
 ```
 
 ## Interface
