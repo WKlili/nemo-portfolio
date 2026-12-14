@@ -5,10 +5,10 @@ export const siteCopy = Object.freeze({
   zh: Object.freeze({
     lang: 'zh-CN',
     ogLocale: 'zh_CN',
-    title: profile.publicName + ' | 高级软件工程师 · AI 应用全栈',
-    description: profile.publicName + '，南京高级软件工程师。曾参与 ChainIDE 开发者工具核心架构与阿里巴巴商家工作台研发，专注微前端、插件系统、AI 应用与全栈工程。',
+    title: profile.publicName + ' | 高级软件工程师 · AI Agent 与全栈开发',
+    description: profile.publicName + '，南京高级软件工程师。曾参与阿里巴巴商家工作台与 ChainIDE 插件核心架构研发，专注 AI Agent 工程、Context 维护与离线评测、复杂 Web 工作台及高可靠全栈系统。',
     personName: profile.publicName,
-    jobTitle: '高级软件工程师 · 高级前端 · AI 应用全栈',
+    jobTitle: '高级软件工程师 · AI Agent 与全栈开发',
     locality: '南京',
     country: '中国',
     almaMater: '南京邮电大学通达学院',
@@ -16,10 +16,10 @@ export const siteCopy = Object.freeze({
   en: Object.freeze({
     lang: 'en',
     ogLocale: 'en_US',
-    title: profile.publicName + ' | Senior Software Engineer · Full-stack AI Applications',
-    description: profile.publicName + ', senior software engineer in Nanjing, China. Experience in ChainIDE, Alibaba Merchant Workbench, micro frontends, plugin systems and full-stack AI.',
+    title: profile.publicName + ' | Senior Software Engineer · AI Agent · Full-Stack',
+    description: profile.publicName + ', senior software engineer in Nanjing, China. Experience in Alibaba Merchant Workbench, ChainIDE plugin runtime, AI Agent engineering, Context & Eval, and high-reliability full-stack systems.',
     personName: profile.publicName,
-    jobTitle: 'Senior Software Engineer · Senior Frontend · Full-stack AI Applications',
+    jobTitle: 'Senior Software Engineer · AI Agent & Full-Stack Engineering',
     locality: 'Nanjing',
     country: 'China',
     almaMater: 'Tongda College, Nanjing University of Posts and Telecommunications',
@@ -27,10 +27,12 @@ export const siteCopy = Object.freeze({
 });
 
 const skills = Object.freeze([
-  'TypeScript', 'React', 'Vue', 'Plugin Runtime', 'Micro Frontend',
-  'GraphQL', 'Apollo', 'RPC', 'Node.js', 'Rust', 'PostgreSQL', 'REST API',
-  'On-chain RPC', 'CI/CD', 'LLM Workflow', 'Structured Outputs',
-  'Document Anchoring', 'Human-in-the-loop', 'Codex', 'AI-native SDLC',
+  'TypeScript', 'React', 'Vue', 'Node.js', 'Hono', 'PostgreSQL', 'Drizzle',
+  'Redis', 'BullMQ', 'Zod', 'OpenAPI', 'Python', 'Rust', 'Docker',
+  'Vitest', 'Playwright', 'CI/CD', 'Micro Frontend', 'Plugin Runtime',
+  'GraphQL', 'Apollo', 'LLM Workflow', 'Agent Context Maintenance',
+  'Offline Evaluation (Eval)', 'Multi-Agent Systems', 'OpenSpec',
+  'Document Anchoring', 'Human-in-the-loop',
 ]);
 
 // siteUrl is the normalized deployment base with a trailing slash; preview has

@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { Shell } from './shell.js';
 import { tree, englishTree, profile } from './content.js';
 import { RESUME_FILENAME } from './identity.js';
@@ -34,10 +35,10 @@ test('about.txt contains the full résumé and download respects the selected la
   const chinese = new Shell(tree, {language:'zh'});
   const englishAbout = english.run('cat about.txt').text;
   const chineseAbout = chinese.run('cat about.txt').text;
-  for (const section of ['Senior Software Engineer', 'Core Stack', 'Professional Experience', 'AI Patent Disclosure Review Workbench', 'Multi-chain DEX / CEX', 'White Matrix', 'Alibaba Group', 'Deepexi', 'Weichi', 'Education and Background', 'Contact']) {
+  for (const section of ['Senior Software Engineer', 'Core Stack', 'Professional Experience', 'Cross-Market Real-Time Pricing', 'AI Patent Disclosure Review Workbench', 'White Matrix', 'Alibaba Group', 'Deepexi', 'Weichi', 'Education and Background', 'Contact']) {
     assert.ok(englishAbout.includes(section), section);
   }
-  for (const section of ['高级软件工程师', '专业能力', '工作经历', '专利交底书', '多链 DEX / CEX', '纯白矩阵', '阿里巴巴', '北京滴普科技', '上海蔚驰', '教育与其他', '联系方式']) {
+  for (const section of ['高级软件工程师', '专业能力', '工作经历', '跨市场实时比价与自动套利', '专利交底书', '纯白矩阵', '阿里巴巴', '北京滴普科技', '上海蔚驰', '教育与其他', '联系方式']) {
     assert.ok(chineseAbout.includes(section), section);
   }
   for (const shell of [english,chinese]) {
@@ -66,14 +67,34 @@ test('all profile display names use the public identity and preserve contact inf
   assert.equal(messages.en.downloaded, 'Created ' + RESUME_FILENAME);
 });
 
-test('public content contains no mainland Chinese mobile phone numbers', () => {
+test('public content contains no personal sensitive information or confidential chain names', () => {
   // Allow separators and an optional international dialing prefix when checking.
   const mobile = /(?<!\d)(?:\+?86[\s-]*)?1[3-9]\d[\s-]*\d{4}[\s-]*\d{4}(?!\d)/;
+  const sensitive = /黄晨|CHEN HUANG|\bicp\b|icpswap|partydex|icp-faster|小红书|前同事/i;
   assert.doesNotMatch(JSON.stringify(profile), mobile);
+  assert.doesNotMatch(JSON.stringify(profile), sensitive);
   for (const files of [tree, englishTree]) {
     for (const [path, entry] of Object.entries(files)) {
-      if (entry.type === 'file') assert.doesNotMatch(entry.content, mobile, path);
-      if (entry.description) assert.doesNotMatch(entry.description, mobile, path);
+      if (entry.type === 'file') {
+        assert.doesNotMatch(entry.content, mobile, path);
+        assert.doesNotMatch(entry.content, sensitive, path);
+      }
+      if (entry.description) {
+        assert.doesNotMatch(entry.description, mobile, path);
+        assert.doesNotMatch(entry.description, sensitive, path);
+      }
     }
   }
+});
+
+test('dark theme uses a pure black background without green tint', () => {
+  const css = readFileSync(new URL('./style.css', import.meta.url), 'utf8');
+  const buildSrc = readFileSync(new URL('./build.mjs', import.meta.url), 'utf8');
+  const appSrc = readFileSync(new URL('./app.js', import.meta.url), 'utf8');
+  assert.match(css, /:root\[data-theme="dark"\][\s\S]*--bg:\s*#000000;/);
+  assert.doesNotMatch(css, /#191d1a/i);
+  assert.doesNotMatch(buildSrc, /#191d1a/i);
+  assert.doesNotMatch(appSrc, /#191d1a/i);
+  assert.ok(buildSrc.includes('"#000000"'));
+  assert.ok(appSrc.includes("'#000000'"));
 });

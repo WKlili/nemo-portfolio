@@ -18,7 +18,7 @@ const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 const quote = path => /[\s"'\\|;&<>]/.test(path) ? '"'+path.replace(/["\\]/g,'\\$&')+'"' : path;
-const early = '<script>try{if(localStorage.getItem("chen-sh-theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector(\'meta[name="theme-color"]\').content="#191d1a"}}catch(e){}</script>';
+const early = '<script>try{if(localStorage.getItem("chen-sh-theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector(\'meta[name="theme-color"]\').content="#000000"}}catch(e){}</script>';
 const write = (file, value) => {mkdirSync(dirname(file),{recursive:true});writeFileSync(file,value)};
 const publicUrl = (siteUrl, route='') => siteUrl ? new URL(route,siteUrl).href : '';
 const sections = ['posts','misc'];

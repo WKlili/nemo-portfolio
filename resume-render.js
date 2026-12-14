@@ -39,8 +39,8 @@ export function renderAboutHTML(text, profile) {
       else if (/^(工作经历|Professional Experience)/.test(title)) { section = 'experience'; level = 2; }
       else if (/^(教育与其他|Education and Background)/.test(title)) { section = 'education'; level = 2; }
       else if (/^(联系方式|Contact)/.test(title)) { section = 'contact'; level = 2; }
-      else if (/^(自主项目|Independent Projects)/.test(title)) { independent = true; level = 3; }
-      else if (independent && /^(研棱|Yanleng|多链 DEX|Multi-chain DEX)/.test(title)) level = 4;
+      else if (/^(自主研发项目|自主项目|Independent Projects)/.test(title)) { independent = true; level = 3; }
+      else if (independent && /^(研棱|Yanleng|跨市场|Cross-Market|多链 DEX|Multi-chain DEX)/.test(title)) level = 4;
       else { independent = false; level = 3; }
       html += '<h' + level + '>' + escape(title) + '</h' + level + '>';
       if (lines.length > 1) html += '<p class="resume-context">' + linesHTML(lines.slice(1),profile) + '</p>';

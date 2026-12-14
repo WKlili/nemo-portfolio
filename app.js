@@ -227,7 +227,7 @@ function setTheme(theme, persist = true) {
   if (next !== 'light' && next !== 'dark') return;
   document.documentElement.dataset.theme = next;
   themeToggle.textContent = t(next === 'dark' ? 'lightMode' : 'darkMode');
-  document.querySelector('meta[name="theme-color"]').content = next === 'dark' ? '#191d1a' : '#faf9f6';
+  document.querySelector('meta[name="theme-color"]').content = next === 'dark' ? '#000000' : '#faf9f6';
   if (persist) {
     try { localStorage.setItem('chen-sh-theme', next); } catch {}
   }

@@ -14,7 +14,7 @@ about.txt    posts/    misc/
 
 guest@elio:~ $ cat about.txt | head -3
 chen.h
-Senior Software Engineer · Senior Frontend · Full-stack AI Applications
+Senior Software Engineer · AI Agent & Full-Stack Engineering
 Nanjing, China
 
 guest@elio:~ $
