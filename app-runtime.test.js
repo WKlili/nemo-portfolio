@@ -176,5 +176,11 @@ test('command buttons leave typing room and adapt to the visible keyboard viewpo
     window.scrollY = 0;
     viewport.emit('resize');
     assert.equal(scrolls.length, 2);
+
+    window.matchMedia = query => ({matches:query.includes('pointer: fine')});
+    Object.assign(viewport, {height:800, offsetTop:0});
+    input.emit('focus');
+    assert.deepEqual(scrolls[2], {top:600, behavior:'smooth'});
+    assert.equal(f.root.style['--prompt-space'], '100px');
   } finally { f.restore(); }
 });

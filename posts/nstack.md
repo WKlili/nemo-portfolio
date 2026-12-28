@@ -2,7 +2,7 @@
 title: "nstack"
 lang: "en"
 date: "2026-12-16"
-description: "A 100% language-agnostic, AI-first engineering stack with 8 single-source Markdown skills, minimal plugin.json, and zero-dependency Python 3 hygiene gates & behavioral evals."
+description: "How nstack initializes a GitHub template, scopes verification by risk, and reuses test results across implementation, independent testing, and release."
 tags:
   - "nstack"
   - "ai-agent"
@@ -11,15 +11,16 @@ tags:
 
 > Repository: [github.com/WKlili/nstack](https://github.com/WKlili/nstack) · [简体中文 README](https://github.com/WKlili/nstack/blob/main/README.zh-CN.md) · [llms.txt](https://github.com/WKlili/nstack/blob/main/llms.txt)
 
-`nstack` is a **100% language-agnostic, AI-first engineering stack** designed for coding agents rather than human prose — **8 single-source Markdown skills + minimal `plugin.json` + zero-dependency Python 3 hygiene gates & behavioral evals** (0 MCP, 0 hooks, 0 `.codex/` coupling). Works out of the box across Antigravity, Claude Code, Cursor, and Codex.
+**nstack** gives coding agents a shared workflow across languages and projects. Eight Markdown skills cover setup, implementation, testing, review, and release. The setup skill stays in the source repository. The other seven travel with your project, so a teammate can clone it and start work without installing a plugin.
+
+The [December 19–23 updates](https://github.com/WKlili/nstack/compare/7e955e4...7998523) simplify setup and reduce duplicate test runs. GitHub Actions can now initialize a new repository for you. During development, agents can share test results when they can prove exactly what ran and which code it covered.
 
 ## Why nstack?
 
-- **Dynamic capability briefs, not static persona bloat**: Instead of maintaining stale `ts-expert.md` / `pm.md` roles, `task-framing` reads first-hand source, compiler/toolchain configs, and lockfiles to synthesize an in-memory 6-field Capability Brief per task.
-- **Precision reframing + 3-line approval**: Surfaces 3–10 implementation-shaping domain terms to dig deeper (never inflate scope), then asks for a 3-line plain-language confirmation before editing a single line of code.
-- **Version + TTL on-demand knowledge cache**: `.agents/knowledge/` is never auto-loaded; it lazy-refreshes only on dependency version change or TTL expiry (preferring Context7 or official versioned docs), capped at `<= 4 KB` per file.
-- **Independent zero-history falsification, not self-grading**: Fail-closed `L0-L3` blast-radius gating + fresh-context `issue-tester` (4 minimal inputs, `write-tests` / `read-only`) + read-only `issue-reviewer`; Builders can never unilaterally claim `L0` to skip tests.
-- **Self-contained repos + 0-token hard gates**: Target repos ship with the 7 runtime skills, syntax-family default zero-comment gates (banning error-suppression comments across Rust / TS / JS / Go / Python and C/`#`/`--` families), and `T0-T6` vendor-neutral model tiers (`low`/`medium`/`high`, never auto-escalating above `high`) — teammates clone and run with zero plugins required.
+- **Project context** comes from the source, toolchain configuration, and lockfiles. For tasks that need framing, `task-framing` builds a six-field brief, identifies the terms that affect implementation, and asks for a three-line confirmation.
+- **Library notes** in `.agents/knowledge/` load on demand. The agent checks the dependency version and expiration date before using a note. Each file is limited to 4 KB.
+- **Independent verification** starts with a fresh context. The tester checks the impact of the diff, challenges critical behavior, and distinguishes new results from reused evidence. The builder cannot declare a change `L0` on its own to skip testing.
+- **Local checks** use the Python 3 standard library. The default comment policy catches error-suppression directives such as `@ts-ignore` without calling a model.
 
 ## 3 Copy-Paste Prompts to Start Immediately
 
@@ -27,8 +28,14 @@ tags:
    > "Use `setup-project` to initialize `nstack` in this repository, then help me build <your first feature>."
 2. **Any fresh machine — drop the GitHub URL**:
    > "Shallow-clone `https://github.com/WKlili/nstack` into a temporary directory, initialize this repository following its `BOOTSTRAP.md`, then delete the temporary directory."
-3. **After clicking `Use this template` on GitHub**:
-   > "Follow the root `BOOTSTRAP.md` to run in-place initialization (`--in-place`), then tell me the next step."
+3. **New repository from GitHub’s `Use this template`**. Wait for the [initial workflow](https://github.com/WKlili/nstack/blob/main/.github/workflows/ci.yml) to finish, then clone or pull the new repository.
+   > "Read `AGENTS.md` and `.agents/project.yaml`, fill in my real build/test commands and project context, then help me build <your first feature>."
+
+On the first push to `main` or `master`, GitHub Actions runs `--in-place --keep-workflows`, checks project hygiene, and commits the initialized project. It removes the template sources and keeps the CI workflow for future hygiene checks.
+
+If Actions is disabled and `.nstack-root` is still present, use this fallback in the new repository.
+
+> "Follow the root `BOOTSTRAP.md` to preview the in-place initialization with `--dry-run`, then initialize with `--in-place` and tell me the next step."
 
 ## 7-Step Main Pipeline
 
@@ -44,12 +51,33 @@ Task Input
                       + 3-line plain-language confirmation)           │
                     └─► 3. spec (for ambiguous behavior/contracts)    │
                           └─► 4. Builder implementation & smoke ◄─────┘
-                                └─► 5. Fresh-context issue-tester (L0-L3 audit + dynamic tests)
-                                      └─► 6. Fresh-context read-only issue-reviewer (T3-T6 / L3)
-                                            └─► 7. release (exact staging + gates + compounding check)
+                                └─► 5. issue-tester (L1–L3)
+                                      └─► 6. issue-reviewer (T3–T6, L3, or high risk)
+                                            └─► 7. release (audit evidence and close gaps)
 ```
 
-See [docs/workflow-contract.md](https://github.com/WKlili/nstack/blob/main/docs/workflow-contract.md) for the full role boundary matrix, `L0-L3` escalation rules, and feedback verification loop.
+The [workflow contract](https://github.com/WKlili/nstack/blob/main/docs/workflow-contract.md) describes the handoff between roles. A small, unambiguous edit can skip framing and still require an independent test.
+
+## How much verification does a change need?
+
+A typo in a README and a change to a shared stylesheet can both fit in one line. The typo needs a static check. The stylesheet can affect every page that uses it. For example, moving a terminal prompt on desktop calls for checking the pages that share it, submitting a command, and confirming that the mobile keyboard still leaves room to type.
+
+The [task router](https://github.com/WKlili/nstack/blob/main/skills/task-router/SKILL.md#3-code-impact-scope-l0-l3-fail-closed) applies the highest impact level that matches the change and its callers. Preparing to merge or release does not raise that level by itself. Stricter project requirements and explicit requests for a full run still apply.
+
+- **L0 · Documentation and formatting.** Check hygiene, formatting, and links. Skip dynamic tests only when the change has no effect on code or configuration logic.
+- **L1 · Local behavior.** For a fix confined to one module, run its unit tests, affected lint and type checks, and a test of the changed path.
+- **L2 · Shared behavior.** For shared styles, functions, configuration, or interfaces, check direct and indirect callers, integrations, and relevant end-to-end paths.
+- **L3 · High or uncertain impact.** Changes to authentication, billing, schemas, or build dependencies require the full `commands.check`, key end-to-end tests, and independent review. The same applies when the impact is unclear.
+
+### When can a test result carry over?
+
+Suppose the builder has already run an expensive browser suite. Before scheduling it again, the tester checks the recorded commit, clean source tree, covered paths, exact command and arguments, configuration, dependencies, fixtures, environment, and accessible output. A matching success can count toward the release checks if the project’s freshness rules allow it. A flaky pass, a missing log, or a different fixture leaves a gap.
+
+For every non-`L0` candidate, the [tester](https://github.com/WKlili/nstack/blob/main/skills/issue-tester/SKILL.md) still runs focused checks independently, including a boundary or failure case. The report labels reused results separately and preserves the first failure alongside any retries. Each required role gives its own verdict on the current candidate.
+
+At [release](https://github.com/WKlili/nstack/blob/main/skills/release/SKILL.md), a new base or commit triggers a fresh look at the combined diff and resulting tree. Rerun invalidated checks and fill missing coverage. Assign one owner to each expensive run and record the remaining risk and budget before starting. Missing, failed, or disputed requirements block release.
+
+During active work, agents report progress and risks every 30 minutes. After **three consecutive blocked repair rounds**, they stop automatic retries and bring the evidence, blockers, and options to the decision maker. Elapsed time alone no longer triggers escalation.
 
 ## One-Time Local Registration (Optional, Antigravity / `skills.json` Hosts)
 
@@ -146,7 +174,7 @@ python3 -m unittest discover -s tests -v
 python3 evals/run_evals.py --dry-run
 ```
 
-- **Verified baseline**: `47` zero-dependency unit tests in `tests/` plus `8` golden behavioral eval cases in `evals/cases/` (`8/8` pass on a low-tier model baseline via `evals/run_evals.py --runner agy`).
+- The [December 23 revision](https://github.com/WKlili/nstack/tree/79985230a847c05a38003c8d6c356f4110d87e3f) includes **48 unit tests** and **8 behavioral evaluation cases**. The dry run checks all eight fixtures without invoking a model.
 - `evals/run_evals.py --dry-run` runs in CI at 0 tokens to validate eval fixtures and baseline hygiene; see [evals/README.md](https://github.com/WKlili/nstack/blob/main/evals/README.md) for manual/pre-release live LLM runs (intentionally excluded from per-commit CI).
 - `skills/` also follows a standard skill directory layout compatible with `npx skills add WKlili/nstack`.
 

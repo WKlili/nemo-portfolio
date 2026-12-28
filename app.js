@@ -267,7 +267,8 @@ function positionPrompt({resizing = false} = {}) {
   const {top, bottom} = input.getBoundingClientRect();
   const center = (top + bottom) / 2;
   // Leave most of the visible area for output and the lower portion for typing.
-  const target = offset + height * .6;
+  const desktop = window.matchMedia('(min-width: 900px) and (pointer: fine)').matches;
+  const target = offset + height * (desktop ? .75 : .6);
   const scrollTop = Math.max(0, window.scrollY + center - target);
   // The last command needs real scroll space below it, even with a keyboard open.
   const tail = hints.getBoundingClientRect().bottom - center + footer.offsetHeight;
