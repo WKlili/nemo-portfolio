@@ -25,3 +25,8 @@ test('semantic renderer escapes arbitrary text instead of interpreting it as mar
   assert.doesNotMatch(html, /<script>|<img /);
   assert.match(html, /&lt;script&gt;/);
 });
+test('skill wrapping preserves separators, escaped text and deliberate line breaks', () => {
+  const text = 'Name\nRole\nCity\n\n# 专业能力\n\n工具\n  多 Agent 隔离 · React 19\n  <script> · CI/CD';
+  const html = renderAboutHTML(text, profile);
+  assert.ok(html.includes('<p class="resume-stack"><span>多 Agent 隔离 ·</span> <span>React 19</span><br><span>&lt;script&gt; ·</span> <span>CI/CD</span></p>'));
+});

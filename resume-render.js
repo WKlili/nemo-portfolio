@@ -17,6 +17,13 @@ function linesHTML(lines, profile) {
   return lines.map(line => linkedLine(line.trim(), profile)).join('<br>');
 }
 
+// Keep each skill with its trailing separator when a line wraps.
+function skillLinesHTML(lines) {
+  return lines.map(line => line.trim().split(' · ').map((skill, index, skills) =>
+    '<span>' + escape(skill) + (index < skills.length - 1 ? ' ·' : '') + '</span>'
+  ).join(' ')).join('<br>');
+}
+
 /** Render the complete public profile, with real headings, paragraphs and lists. */
 export function renderAboutHTML(text, profile) {
   const blocks = String(text).trim().split(/\n\s*\n/);
@@ -59,7 +66,7 @@ export function renderAboutHTML(text, profile) {
     } else {
       closeList();
       if (section === 'skills' && lines.length > 1 && lines[1].startsWith('  ')) {
-        html += '<h3 class="resume-skill-title">' + escape(lines[0]) + '</h3><p class="resume-stack">' + linesHTML(lines.slice(1),profile) + '</p>';
+        html += '<h3 class="resume-skill-title">' + escape(lines[0]) + '</h3><p class="resume-stack">' + skillLinesHTML(lines.slice(1)) + '</p>';
       } else {
         html += '<p' + (section === 'contact' ? ' class="resume-contact"' : '') + '>' + linesHTML(lines,profile) + '</p>';
       }
