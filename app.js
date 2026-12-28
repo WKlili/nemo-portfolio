@@ -257,10 +257,38 @@ function syncPrompt() {
   draft = '';
   clearSuggestions();
 }
-function revealPrompt(focus) {
-  if (focus) input.focus({preventScroll:true});
-  input.scrollIntoView({block:'nearest', behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+const hints = document.querySelector('.terminal-hints');
+const footer = document.querySelector('.footer');
+let lastPromptTarget;
+function positionPrompt({resizing = false} = {}) {
+  const viewport = window.visualViewport;
+  const height = viewport?.height ?? window.innerHeight;
+  const offset = viewport?.offsetTop ?? 0;
+  const {top, bottom} = input.getBoundingClientRect();
+  const center = (top + bottom) / 2;
+  // Leave most of the visible area for output and the lower portion for typing.
+  const target = offset + height * .6;
+  const scrollTop = Math.max(0, window.scrollY + center - target);
+  // The last command needs real scroll space below it, even with a keyboard open.
+  const tail = hints.getBoundingClientRect().bottom - center + footer.offsetHeight;
+  root.style.setProperty('--prompt-space', Math.max(0, window.innerHeight - target - tail) + 'px');
+  // Resizing browser chrome shouldn't pull a reader back from the transcript.
+  const nearPrompt = Math.abs(center - lastPromptTarget) < 48;
+  lastPromptTarget = target;
+  if (resizing && !nearPrompt && document.activeElement !== input) return;
+  window.scrollTo({
+    top:scrollTop,
+    behavior:!resizing && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant',
+  });
 }
+function revealPrompt(focus) {
+  if (focus && document.activeElement !== input) input.focus({preventScroll:true});
+  else positionPrompt();
+}
+input.addEventListener('focus', () => positionPrompt());
+(window.visualViewport ?? window).addEventListener('resize', () => {
+  if (lastPromptTarget !== undefined) positionPrompt({resizing:true});
+});
 async function execute(raw, {focus = true, scroll = true} = {}) {
   const line = String(raw ?? '').trim();
   clearSuggestions();

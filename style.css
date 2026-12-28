@@ -52,7 +52,7 @@ a:focus-visible,button:focus-visible,input:focus-visible { outline:2px solid var
 .language-switch { display:inline-flex; white-space:nowrap; align-items:center; gap:4px; }
 .language-switch > span { color:var(--dim); }
 :root[data-ui-language="zh"] .language-switch [data-language="zh"], :root[data-ui-language="en"] .language-switch [data-language="en"] { color:var(--ink); font-weight:700; text-decoration:underline; text-underline-offset:4px; }
-main { flex:1; padding:29px 0 40px; min-width:0; }
+main { flex:1; padding:29px 0 max(40px, var(--prompt-space, 0px)); min-width:0; }
 .session-meta { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:3px 12px; color:var(--muted); font-size:11px; letter-spacing:.025em; margin-bottom:27px; }
 .status-dot { display:inline-block; width:7px; height:7px; background:var(--file); border-radius:100%; margin-right:4px; vertical-align:1px; }
 .meta-separator,.footer-divider { color:var(--dim); padding:0 4px; }
@@ -104,7 +104,7 @@ kbd { font:inherit; color:var(--ink); border:1px solid var(--line); padding:1px 
   .topbar {padding:19px 0 12px; gap:9px; flex-wrap:wrap;}
   .topbar-actions {gap:10px;font-size:11px;flex-wrap:wrap;}
   .brand {font-size:15px}
-  main {padding:23px 0 30px}
+  main {padding:23px 0 max(30px, var(--prompt-space, 0px))}
   .session-meta {margin-bottom:22px;font-size:11px}
   .file-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,10ch),1fr)); column-gap:8px}
   .command-block {margin-bottom:20px}

@@ -31,7 +31,6 @@ class Element {
   matches(selector) { return selector === 'a[href]' && this.tagName === 'A' && typeof this.href === 'string'; }
   closest() { return this; }
   focus() {}
-  scrollIntoView() {}
   getBoundingClientRect() { return {top:0,bottom:20}; }
   setSelectionRange(start,end) { this.selectionStart = start; this.selectionEnd = end; }
 }
@@ -55,12 +54,14 @@ function fixture(kind, {deferIndex = false, savedHistory = []} = {}) {
   const transcript = ids.get('transcript');
   transcript.children = commands.map((_,i) => new Element('div','static-' + i));
   const description = new Element(), theme = new Element(), canonical = new Element(), brand = new Element('a'), icon = new Element(), topbar = new Element();
+  const hints = new Element(), footer = new Element();
+  footer.offsetHeight = 50;
   const languageLinks = ['zh','en'].map(lang => { const a = new Element('a'); a.dataset.language = lang; a.href = lang === 'zh' ? 'article/' : 'en/posts/'; return a; });
   description.content = 'article description';
   canonical.href = 'https://example.net/portfolio/posts/post/';
   const doc = new Element(); doc.title = 'original article title'; doc.documentElement = root;
   doc.getElementById = id => ids.get(id) ?? null;
-  doc.querySelector = selector => ({'[name="description"]':description,'meta[name="theme-color"]':theme,'link[rel="canonical"]':canonical,'.brand':brand,'link[rel=icon]':icon,'.topbar':topbar})[selector] ?? null;
+  doc.querySelector = selector => ({'[name="description"]':description,'meta[name="theme-color"]':theme,'link[rel="canonical"]':canonical,'.brand':brand,'link[rel=icon]':icon,'.topbar':topbar,'.terminal-hints':hints,'.footer':footer})[selector] ?? null;
   doc.querySelectorAll = selector => selector === '[data-language]' ? languageLinks : [];
   doc.createElement = tag => new Element(tag);
   doc.createTextNode = text => new Element('text',text);
@@ -73,7 +74,7 @@ function fixture(kind, {deferIndex = false, savedHistory = []} = {}) {
   const globals = {
     document:doc,
     location:new URL('https://example.net/portfolio/' + (article ? 'posts/post/' : '')),
-    window:{scrollY:0,addEventListener(){},scrollTo(){},matchMedia(){return {matches:false};}},
+    window:{innerHeight:800,scrollY:0,addEventListener(){},scrollTo(){},matchMedia(){return {matches:false};}},
     localStorage:{getItem(){return null;},setItem(){}}, sessionStorage:storageApi,
     fetch:async url => {
       requests.push(url.replace('https://example.net/portfolio/',''));
@@ -143,5 +144,37 @@ test('article hydration keeps static HTML and SEO, queues input, and does not re
     await until(()=>f.transcript.textContent.includes('needle in posts'));
     assert.deepEqual(f.requests,['data/index.json','data/docs/post.json']);
     assert.ok(JSON.parse(f.storage.get('nemo-shell-history:/portfolio/')).includes('echo previous page'));
+  } finally { f.restore(); }
+});
+
+test('command buttons leave typing room and adapt to the visible keyboard viewport', async () => {
+  const f = fixture('home');
+  try {
+    const viewport = window.visualViewport = new Element();
+    Object.assign(viewport, {height:800, offsetTop:0});
+    const input = f.ids.get('command-input');
+    input.getBoundingClientRect = () => ({top:1190-window.scrollY, bottom:1210-window.scrollY});
+    f.doc.querySelector('.terminal-hints').getBoundingClientRect = () => ({bottom:1250-window.scrollY});
+    const scrolls = [];
+    window.scrollTo = options => { scrolls.push(options); window.scrollY = options.top; };
+    f.root.style.setProperty = (key, value) => { f.root.style[key] = value; };
+    await import('./app.js?runtime=prompt');
+    viewport.emit('resize');
+    assert.equal(scrolls.length, 0);
+    const help = new Element('button');
+    help.dataset.command = 'help';
+    f.doc.emit('click', {target:help});
+    await until(() => scrolls.length > 0);
+    assert.deepEqual(scrolls[0], {top:720, behavior:'smooth'});
+    assert.equal(f.root.style['--prompt-space'], '220px');
+    f.doc.activeElement = input;
+    Object.assign(viewport, {height:400, offsetTop:30});
+    viewport.emit('resize');
+    assert.deepEqual(scrolls[1], {top:930, behavior:'instant'});
+    assert.equal(f.root.style['--prompt-space'], '430px');
+    f.doc.activeElement = null;
+    window.scrollY = 0;
+    viewport.emit('resize');
+    assert.equal(scrolls.length, 2);
   } finally { f.restore(); }
 });
